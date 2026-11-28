@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fala Sem Medo</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f3fa; color: #222; margin: 0; line-height: 1.5; }
+  header { background: #5b3fd6; color: white; text-align: center; padding: 16px; }
+  header h1 { margin: 0; font-size: 24px; }
+  nav { background: white; padding: 8px; display: flex; gap: 6px; overflow-x: auto; }
+  nav button { border: none; background: none; padding: 8px 12px; border-radius: 20px; font-size: 15px; white-space: nowrap; }
+  nav button.ativo { background: #5b3fd6; color: white; }
+  main { max-width: 700px; margin: 0 auto; padding: 16px 16px 80px; }
+  .caixa { background: white; border: 1px solid #ddd; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .alerta { border: 2px solid #c62828; background: white; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+  h2 { color: #5b3fd6; margin-top: 0; }
+  .botao { background: #5b3fd6; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 16px; }
+  textarea, select { width: 100%; padding: 8px; font-size: 16px; box-sizing: border-box; margin-bottom: 10px; }
+  textarea { min-height: 120px; }
+  label { display: block; margin: 8px 0; }
+  .pequeno { font-size: 13px; color: #555; }
+  #sair { position: fixed; right: 12px; bottom: 12px; background: #c62828; color: white; border: none; padding: 12px 16px; border-radius: 30px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Fala Sem Medo</h1>
+  <div>Informação, apoio e denúncia anônima contra o bullying</div>
+</header>
+
+<nav id="menu">
+  <button data-pagina="inicio" class="ativo">Início</button>
+  <button data-pagina="oque">O que é</button>
+  <button data-pagina="reagir">Como reagir</button>
+  <button data-pagina="caso">Descobrir meu caso</button>
+  <button data-pagina="denuncia">Denunciar</button>
+</nav>
+
+<main>
+
+  <!-- INÍCIO -->
+  <section id="inicio">
+    <div class="caixa">
+      <h2>Você não está sozinho(a)</h2>
+      <p>Aqui você aprende o que é bullying, descobre o que fazer no seu caso e pode fazer uma denúncia anônima.</p>
+      <button class="botao" data-ir="caso">Descobrir meu caso</button>
+    </div>
+  </section>
+
+  <!-- O QUE É -->
+  <section id="oque" hidden>
+    <div class="caixa">
+      <h2>O que é bullying?</h2>
+      <p>É quando uma pessoa ou um grupo agride, humilha ou exclui alguém de propósito e várias vezes, e a vítima tem dificuldade de se defender.</p>
+      <ul>
+        <li>Acontece de propósito, para ferir.</li>
+        <li>Se repete ao longo do tempo.</li>
+        <li>Quem agride tem mais força, popularidade ou poder.</li>
+      </ul>
+      <p>Uma briga que acontece uma vez só entre pessoas de mesma força não é bullying. Mesmo assim, o que faz você sofrer merece atenção.</p>
+    </div>
+  </section>
+
+  <!-- COMO REAGIR -->
+  <section id="reagir" hidden>
+    <div class="caixa">
+      <h2>Como reagir</h2>
+      <ul>
+        <li>A culpa nunca é sua.</li>
+        <li>Conte para alguém de confiança: família, professor, coordenador ou psicólogo.</li>
+        <li>Guarde provas: prints, datas, nomes e testemunhas.</li>
+        <li>Evite revidar com agressão.</li>
+        <li>Bloqueie e denuncie os perfis agressores nas redes.</li>
+      </ul>
+    </div>
+    <div class="caixa">
+      <h2>Precisa de ajuda agora?</h2>
+      <ul>
+        <li><b>188 (CVV):</b> apoio emocional, 24 horas, gratuito.</li>
+        <li><b>100:</b> denúncias de violação de direitos, aceita denúncia anônima.</li>
+        <li><b>190:</b> polícia, se estiver em perigo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DESCOBRIR MEU CASO -->
+  <section id="caso" hidden>
+    <div class="caixa">
+      <h2>Descubra o que você está vivendo</h2>
+      <p>Escreva com suas palavras o que aconteceu, ou marque as opções mais abaixo. Nada que você escrever aqui é enviado para lugar nenhum.</p>
+      <textarea id="relato" placeholder="Ex.: um colega mandou eu voltar pro meu país"></textarea>
+      <button class="botao" id="botaoAnalisar">Analisar</button>
+    </div>
+
+    <div id="resultadoTexto"></div>
+
+    <div class="caixa">
+      <h3>Ou marque o que aconteceu</h3>
+      <div id="listaCasos"></div>
+      <label><input type="checkbox" id="menor"> Quem sofre é menor de 18 anos</label>
+      <label><input type="checkbox" id="perigo"> Estou em perigo agora</label>
+      <button class="botao" id="botaoMarcados">Ver orientação</button>
+    </div>
+
+    <div id="resultadoMarcados"></div>
+  </section>
+
+  <!-- DENÚNCIA -->
+  <section id="denuncia" hidden>
+    <div class="caixa">
+      <h2>Denúncia anônima</h2>
+      <p class="pequeno">Não pedimos nome, e-mail nem telefone. Não escreva nomes completos nem endereços no texto.</p>
+
+      <label for="tipo">Tipo de bullying</label>
+      <select id="tipo">
+        <option value="">Selecione</option>
+        <option>Virtual</option>
+        <option>Agressão física</option>
+        <option>Verbal</option>
+        <option>Social (exclusão, boatos)</option>
+        <option>Psicológico</option>
+        <option>Material (roubo, dano)</option>
+        <option>Sexual</option>
+        <option>Outro</option>
+      </select>
+
+      <label for="local">Onde aconteceu?</label>
+      <select id="local">
+        <option value="">Selecione</option>
+        <option>Escola</option>
+        <option>Trabalho</option>
+        <option>Internet</option>
+        <option>Outro lugar</option>
+      </select>
+
+      <label for="descricao">O que aconteceu?</label>
+      <textarea id="descricao" maxlength="2000"></textarea>
+
+      <button class="botao" id="botaoEnviar">Enviar denúncia</button>
+      <p id="mensagemDenuncia"></p>
+    </div>
+  </section>
+
+</main>
+
+<button id="sair">Sair rápido</button>
+
+<script>
+// Endereço do serviço que recebe as denúncias.
+// Enquanto estiver vazio, o site só simula o envio.
+var ENDPOINT = "";
+
+// ---------- Dados: cada tipo de caso ----------
+// nome = título, texto = explicação e lei, onde = onde denunciar, dica = o que fazer
+var casos = {
+  racismo: {
+    nome: "Racismo ou injúria racial",
+    texto: "Ofender alguém por causa da cor ou da raça é crime (Lei 7.716/1989, art. 2-A). Discriminar por cor ou raça também é racismo.",
+    onde: ["Disque 100 (aceita denúncia anônima)", "Delegacia de polícia"],
+    dica: "Anote o que foi dito, onde, quando e quem viu."
+  },
+  xenofobia: {
+    nome: "Xenofobia (origem ou nacionalidade)",
+    texto: "Mandar alguém voltar pro seu país ou ofender pela nacionalidade é xenofobia, e isso é crime (Lei 7.716/1989).",
+    onde: ["Disque 100 (aceita denúncia anônima)", "Delegacia de polícia", "Defensoria Pública da União, para imigrantes"],
+    dica: "Anote o que foi dito, onde, quando e quem viu."
+  },
+  religiao: {
+    nome: "Intolerância religiosa",
+    texto: "Discriminar ou humilhar alguém por causa da religião é crime (Lei 7.716/1989 e art. 140, §3º, do Código Penal).",
+    onde: ["Disque 100 (aceita denúncia anônima)", "Delegacia de polícia", "Ministério Público ou Defensoria Pública"],
+    dica: "Anote o que foi dito e por quem. Se foi na escola, peça à direção que registre por escrito."
+  },
+  deficiencia: {
+    nome: "Discriminação por deficiência",
+    texto: "Discriminar alguém por causa da deficiência é crime (Lei 13.146/2015, art. 88).",
+    onde: ["Disque 100 (aceita denúncia anônima)", "Delegacia de polícia", "Direção da escola"],
+    dica: "Peça por escrito as adaptações e providências necessárias."
+  },
+  lgbt: {
+    nome: "Homofobia ou transfobia",
+    texto: "O STF decidiu que homofobia e transfobia se enquadram na lei do racismo (Lei 7.716/1989).",
+    onde: ["Disque 100 (aceita denúncia anônima)", "Delegacia de polícia"],
+    dica: "Anote o que foi dito, onde e quem viu. Se houver ameaça, ligue 190."
+  },
+  misoginia: {
+    nome: "Machismo ou discriminação contra mulheres",
+    texto: "Comentários machistas nem sempre são crime, mas ofensas, ameaças e violência contra a mulher podem ser. Se vier de parceiro ou familiar, vale a Lei Maria da Penha.",
+    onde: ["Delegacia da Mulher", "Disque 180 (Central de Atendimento à Mulher)"],
+    dica: "Se houver risco, peça medida protetiva."
+  },
+  ameaca: {
+    nome: "Ameaça, chantagem ou fotos íntimas",
+    texto: "Ameaçar, chantagear e divulgar imagens íntimas sem consentimento são crimes.",
+    onde: ["Delegacia (de preferência a da Mulher)", "190, se a ameaça for imediata"],
+    dica: "Tire prints antes de apagar qualquer coisa e não pague nem envie mais nada."
+  },
+  fisica: {
+    nome: "Agressão física",
+    texto: "Agredir alguém é crime de lesão corporal.",
+    onde: ["190, se estiver acontecendo agora", "Delegacia de polícia"],
+    dica: "Se estiver machucado(a), procure um médico e guarde o comprovante. Avise um adulto agora."
+  },
+  sexual: {
+    nome: "Violência sexual",
+    texto: "Assédio, importunação sexual e estupro são crimes. A culpa nunca é da vítima.",
+    onde: ["190, se estiver em perigo", "Delegacia", "Disque 100, se for criança ou adolescente"],
+    dica: "Vá para um lugar seguro e conte para alguém de confiança. Se foi recente, procure um hospital."
+  },
+  internet: {
+    nome: "Ofensas ou perseguição na internet",
+    texto: "A Lei 14.811/2024 tornou crime o bullying e o cyberbullying (intimidação sistemática). Ofensas online também podem ser injúria, calúnia ou difamação.",
+    onde: ["SaferNet Brasil (denúncia anônima)", "Delegacia de crimes cibernéticos", "A própria plataforma"],
+    dica: "Tire prints com data e o perfil, bloqueie e denuncie na plataforma."
+  },
+  aparencia: {
+    nome: "Zombaria sobre aparência, corpo ou peso",
+    texto: "Não é um crime específico, mas pode ser injúria. Se acontece sempre, é bullying, que é crime desde a Lei 14.811/2024.",
+    onde: ["Direção da escola", "Disque 100", "Delegacia, se for repetido ou grave"],
+    dica: "O problema é de quem zomba, não do seu corpo. Peça à escola que registre o caso."
+  },
+  social: {
+    nome: "Humilhação por condição social, sotaque ou região",
+    texto: "Nem sempre é um crime específico, mas pode ser injúria e, se for repetido, bullying (Lei 14.811/2024).",
+    onde: ["Direção da escola ou RH da empresa", "Disque 100", "Delegacia"],
+    dica: "Peça que o caso seja registrado por escrito."
+  },
+  material: {
+    nome: "Roubo, dano ou sumiço de objetos",
+    texto: "Roubar, quebrar ou esconder o que é seu pode ser furto, roubo ou dano, e também bullying se for para te atingir.",
+    onde: ["Direção da escola", "Delegacia", "190, se houve ameaça"],
+    dica: "Peça à escola que registre a ocorrência e a reposição do objeto."
+  },
+  perseguicao: {
+    nome: "Perseguição",
+    texto: "Perseguir alguém de forma repetida, pessoalmente ou pela internet, é crime (Código Penal, art. 147-A).",
+    onde: ["Delegacia", "190, se houver risco", "SaferNet, se for pela internet"],
+    dica: "Anote cada episódio com data, hora e local. Evite lugares isolados."
+  },
+  exposicao: {
+    nome: "Vídeos, fotos ou boatos espalhados",
+    texto: "Espalhar algo para humilhar alguém pode ser injúria, difamação ou calúnia, e é bullying virtual se repetir. Imagem íntima é crime mais grave.",
+    onde: ["A plataforma (peça a remoção)", "SaferNet (denúncia anônima)", "Delegacia"],
+    dica: "Salve prints e o link antes de pedir a remoção."
+  },
+  trabalho: {
+    nome: "Assédio moral no trabalho",
+    texto: "Humilhação repetida no trabalho é assédio moral. Cabe indenização na Justiça do Trabalho, e ofensas, ameaças e discriminação podem ser crime.",
+    onde: ["RH ou ouvidoria da empresa", "Sindicato", "Ministério Público do Trabalho"],
+    dica: "Guarde mensagens e e-mails e anote datas e testemunhas."
+  },
+  idoso: {
+    nome: "Discriminação contra pessoa idosa",
+    texto: "Discriminar ou humilhar uma pessoa idosa por causa da idade é crime (Lei 10.741/2003, art. 96).",
+    onde: ["Disque 100 (aceita denúncia anônima)", "Delegacia", "Ministério Público"],
+    dica: "Anote o que foi dito ou feito e quem viu."
+  },
+  adulto: {
+    nome: "Violência ou humilhação por adulto na escola",
+    texto: "Professor ou funcionário que bate, humilha ou ameaça aluno comete abuso e pode responder na Justiça.",
+    onde: ["Direção da escola e Secretaria de Educação", "Conselho Tutelar", "Disque 100"],
+    dica: "Conte para os responsáveis. Se a direção não agir, procure a Secretaria de Educação."
+  },
+  geral: {
+    nome: "Bullying na escola (exclusão, apelidos, boatos)",
+    texto: "Nem toda zombaria é crime, mas o bullying repetido é crime desde a Lei 14.811/2024, e a escola é obrigada a agir (Lei 13.185/2015).",
+    onde: ["Coordenação ou direção da escola", "Disque 100 (aceita denúncia anônima)"],
+    dica: "Peça à coordenação que registre o caso por escrito."
+  }
+};
+
+// ---------- Palavras que ajudam a identificar o caso ----------
+// A ordem importa: "geral" fica por último
+var palavras = [
+  ["xenofobia", /(volta|voltar|volte|vai|ir)\s+(pra|para|pro)\s+(o\s+)?(seu|sua|meu|minha)\s+(pais|terra)|gringo|estrangeir|imigrante|refugiad|xenofob/],
+  ["racismo", /\b(preto|preta|negro|negra|neguinho|macaco|crioulo|racis)|cabelo ruim|minha cor/],
+  ["religiao", /crente|evangelic|macumb|candomble|umbanda|catolic|espirita|ateu|muculman|islam|judeu|religia/],
+  ["lgbt", /\b(viado|viadinho|bicha|sapatao|traveco|boiola|gay|lesbica|trans)\b|homofob|transfob/],
+  ["deficiencia", /deficien|cadeirante|autis|retardad|aleijad|mongol|\bsurdo|\bcego|gago/],
+  ["misoginia", /machis|vagabunda|piranha|lugar de mulher|misogin|\bputa\b/],
+  ["ameaca", /ameac|vou te (matar|bater|pegar)|chantag|nudes?|foto intima|video intimo/],
+  ["fisica", /bateu|bater|bateram|soco|chute|chutou|empurr|agred|apanh|puxou|machuc/],
+  ["sexual", /assedi|passou a mao|importun|abus|estupr|me tocou/],
+  ["internet", /internet|instagram|whatsapp|tiktok|discord|rede social|online|perfil falso/],
+  ["adulto", /(professor|professora|diretor|diretora|coordenador|inspetor).{0,50}(bate|bateu|xinga|xingou|humilha|humilhou|grita|gritou|ameaca|agrediu)/],
+  ["idoso", /idoso|idosa|velho|velha|vovo|terceira idade/],
+  ["trabalho", /chefe|gerente|supervisor|colega de trabalho|no trabalho|na empresa/],
+  ["perseguicao", /persegu|me segue|me seguindo|stalker/],
+  ["exposicao", /filmou|filmaram|gravou|gravaram|video|postou|postaram|espalhou|espalharam|vazou/],
+  ["material", /roubou|roubaram|furtou|quebrou|quebraram|escondeu|pegou meu|pegaram meu|rasgou/],
+  ["social", /pobre|favela|sotaque|nordestin|roupa barata|sem dinheiro/],
+  ["aparencia", /gordo|gorda|gordinh|magro|magrela|feio|feia|espinha|baixinh|careca|fedido|aparencia|corpo/],
+  ["geral", /burro|burra|zoa|apelido|exclui|sozinho|sozinha|ignora|ninguem (quer|fala|senta)|boato|rumor|humilh|xing/]
+];
+
+// Frases que indicam que a pessoa pode estar muito mal
+var palavrasCrise = /me matar|suicid|quero morrer|nao aguento mais|me machucar/;
+
+// ---------- Funções simples ----------
+
+// Remove acentos e deixa tudo em minúsculo, para facilitar a busca
+function limpar(texto) {
+  return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+// Troca de página
+function mostrarPagina(id) {
+  var secoes = document.querySelectorAll("main section");
+  for (var i = 0; i < secoes.length; i++) {
+    secoes[i].hidden = (secoes[i].id !== id);
+  }
+  var botoes = document.querySelectorAll("#menu button");
+  for (var j = 0; j < botoes.length; j++) {
+    botoes[j].classList.toggle("ativo", botoes[j].dataset.pagina === id);
+  }
+  window.scrollTo(0, 0);
+}
+
+// Monta o cartão de resultado de um caso
+function montarCartao(chave) {
+  var c = casos[chave];
+  var html = "<div class='caixa'><h3>" + c.nome + "</h3>";
+  html += "<p>" + c.texto + "</p>";
+  html += "<p><b>O que você pode fazer:</b></p><ul>";
+  html += "<li>Guarde provas: prints, áudios, datas e testemunhas.</li>";
+  html += "<li>Conte para um adulto ou pessoa de confiança.</li>";
+  html += "<li>Evite revidar com agressão.</li>";
+  html += "<li>" + c.dica + "</li></ul>";
+  html += "<p><b>Onde denunciar:</b></p><ul>";
+  for (var i = 0; i < c.onde.length; i++) {
+    html += "<li>" + c.onde[i] + "</li>";
+  }
+  html += "</ul></div>";
+  return html;
+}
+
+var avisoFinal = "<p class='pequeno'>Esta orientação não substitui um advogado ou a Defensoria Pública.</p>";
+
+// ---------- Menu e botões ----------
+document.querySelectorAll("#menu button").forEach(function (b) {
+  b.addEventListener("click", function () { mostrarPagina(b.dataset.pagina); });
+});
+document.querySelectorAll("[data-ir]").forEach(function (b) {
+  b.addEventListener("click", function () { mostrarPagina(b.dataset.ir); });
+});
+
+// Botão de sair rápido: troca o site e não deixa este no histórico
+document.getElementById("sair").addEventListener("click", function () {
+  location.replace("https://www.google.com.br");
+});
+
+// ---------- Lista de opções marcáveis ----------
+var lista = document.getElementById("listaCasos");
+for (var chave in casos) {
+  lista.innerHTML += "<label><input type='checkbox' value='" + chave + "'> " + casos[chave].nome + "</label>";
+}
+
+// ---------- Analisar o texto que a pessoa escreveu ----------
+document.getElementById("botaoAnalisar").addEventListener("click", function () {
+  var texto = limpar(document.getElementById("relato").value.trim());
+  var saida = document.getElementById("resultadoTexto");
+
+  if (texto.length < 5) {
+    saida.innerHTML = "<div class='caixa'>Escreva o que aconteceu para eu poder analisar.</div>";
+    return;
+  }
+
+  // procura quais tipos de caso combinam com o texto
+  var achados = [];
+  for (var i = 0; i < palavras.length; i++) {
+    if (palavras[i][1].test(texto)) {
+      achados.push(palavras[i][0]);
+    }
+  }
+  // se achou algo mais específico, tira o caso "geral"
+  if (achados.length > 1) {
+    achados = achados.filter(function (k) { return k !== "geral"; });
+  }
+
+  var html = "";
+
+  if (palavrasCrise.test(texto)) {
+    html += "<div class='alerta'><b>Se você está pensando em se machucar, ligue 188 agora</b> (CVV, 24 horas, gratuito). Se estiver em perigo, ligue 190.</div>";
+  }
+
+  if (achados.length === 0) {
+    html += "<div class='caixa'>Não identifiquei um tipo específico, mas o que te faz mal merece atenção. Veja a orientação geral:</div>";
+    html += montarCartao("geral");
+  } else {
+    var nomes = achados.map(function (k) { return casos[k].nome; });
+    html += "<div class='caixa'><b>Pelo seu relato, parece ser:</b> " + nomes.join("; ") + ".<br><span class='pequeno'>É só uma sugestão feita por palavras-chave. Confira se combina com o que você viveu.</span></div>";
+    for (var j = 0; j < achados.length; j++) {
+      html += montarCartao(achados[j]);
+    }
+  }
+
+  html += "<div class='caixa'><button class='botao' id='irDenuncia'>Fazer denúncia anônima</button></div>" + avisoFinal;
+  saida.innerHTML = html;
+  document.getElementById("irDenuncia").addEventListener("click", function () { mostrarPagina("denuncia"); });
+});
+
+// ---------- Ver orientação pelas opções marcadas ----------
+document.getElementById("botaoMarcados").addEventListener("click", function () {
+  var saida = document.getElementById("resultadoMarcados");
+  var marcados = document.querySelectorAll("#listaCasos input:checked");
+  var html = "";
+
+  if (document.getElementById("perigo").checked) {
+    html += "<div class='alerta'><b>Você está em perigo? Ligue 190 agora</b> ou procure um adulto ao seu lado.</div>";
+  }
+
+  if (marcados.length === 0) {
+    html += "<div class='caixa'>Marque pelo menos uma situação.</div>";
+  } else {
+    for (var i = 0; i < marcados.length; i++) {
+      html += montarCartao(marcados[i].value);
+    }
+    if (document.getElementById("menor").checked) {
+      html += "<div class='caixa'><b>Criança ou adolescente:</b> procure também o Conselho Tutelar da sua cidade e o Disque 100.</div>";
+    }
+    html += avisoFinal;
+  }
+  saida.innerHTML = html;
+});
+
+// ---------- Denúncia ----------
+document.getElementById("botaoEnviar").addEventListener("click", function () {
+  var msg = document.getElementById("mensagemDenuncia");
+  var tipo = document.getElementById("tipo").value;
+  var local = document.getElementById("local").value; 
+  var descricao = document.getElementById("descricao").value.trim();
+  if (tipo === "" || local === "" || descricao.length < 10) {
+    msg.textContent = "Preencha o tipo, o local e conte o que aconteceu (mínimo de 10 letras).";
+    return;
+  }
+
+  // Sem endereço configurado, nada é enviado
+  if (ENDPOINT === "") {
+    msg.textContent = "Modo de teste: nada foi enviado e ninguém recebeu esta mensagem. Para ser ouvido(a), ligue para o Disque 100 (gratuito e anônimo) ou fale com um adulto de confiança.";
+    return;
+  }
+
+  fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ tipo: tipo, local: local, descricao: descricao }),
+    credentials: "omit",
+    referrerPolicy: "no-referrer"
+  }).then(function (resposta) {
+    if (resposta.ok) {
+      msg.textContent = "Denúncia enviada. Se houver risco imediato, ligue 190.";
+    } else {
+      msg.textContent = "Não foi possível enviar. Tente de novo ou ligue para o Disque 100.";
+    }
+  }).catch(function () {
+    msg.textContent = "Não foi possível enviar. Tente de novo ou ligue para o Disque 100.";
+  });
+});
+</script>
+</body>
+</html>
